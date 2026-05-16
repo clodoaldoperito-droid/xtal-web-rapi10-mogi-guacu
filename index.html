@@ -3,200 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rapi10 Mogi Guaçu - Pizzaria Premium</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700&display=swap">
+    <title>Rapi10 Mogi Guaçu - Pizzaria</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
     <style>
         body {
-            font-family: 'Open Sans', sans-serif;
+            font-family: 'Inter', sans-serif;
+            background-image: linear-gradient(#000, #1a1a1a);
+            color: #fff;
             margin: 0;
             padding: 0;
         }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        
         .hero {
-            background-image: linear-gradient(to bottom, #ff9900, #ffa07a);
+            background-image: linear-gradient(#000, #1a1a1a);
             padding: 100px 0;
             text-align: center;
-            color: #fff;
         }
-        
         .hero h1 {
+            font-family: 'Orbitron', sans-serif;
             font-size: 48px;
             margin-bottom: 20px;
         }
-        
-        .hero p {
-            font-size: 18px;
-            margin-bottom: 30px;
+        .galeria {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
         }
-        
-        .hero button {
+        .galeria img {
+            width: 300px;
+            height: 200px;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            transition: transform 0.2s ease;
+        }
+        .galeria img:hover {
+            transform: scale(1.1);
+        }
+        .diferenciais {
+            padding: 100px 0;
+            text-align: center;
+        }
+        .diferenciais h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        .mapa {
+            padding: 100px 0;
+            text-align: center;
+        }
+        .mapa iframe {
+            width: 800px;
+            height: 600px;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        .cta {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
             background-color: #4CAF50;
             color: #fff;
+            padding: 10px 20px;
             border: none;
-            padding: 15px 30px;
-            font-size: 18px;
+            border-radius: 10px;
             cursor: pointer;
+            transition: background-color 0.2s ease;
         }
-        
-        .hero button:hover {
+        .cta:hover {
             background-color: #3e8e41;
         }
-        
-        .sobre {
-            padding: 50px 0;
-            background-color: #f7f7f7;
-        }
-        
-        .sobre h2 {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-        
-        .sobre p {
-            font-size: 18px;
-            margin-bottom: 30px;
-        }
-        
-        .servicos {
-            padding: 50px 0;
-            background-color: #fff;
-        }
-        
-        .servicos h2 {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-        
-        .servicos ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        
-        .servicos li {
-            margin-bottom: 20px;
-        }
-        
-        .servicos li::before {
-            content: "\2022";
-            font-weight: bold;
-            display: inline-block;
-            width: 20px;
-            margin-left: -20px;
-        }
-        
-        .galeria {
-            padding: 50px 0;
-            background-color: #f7f7f7;
-        }
-        
-        .galeria h2 {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-        
-        .galeria img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            margin-bottom: 20px;
-        }
-        
-        .depoimentos {
-            padding: 50px 0;
-            background-color: #fff;
-        }
-        
-        .depoimentos h2 {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-        
-        .depoimentos blockquote {
-            font-size: 18px;
-            margin-bottom: 30px;
-        }
-        
-        .contato {
-            padding: 50px 0;
-            background-color: #f7f7f7;
-        }
-        
-        .contato h2 {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-        
-        .contato p {
-            font-size: 18px;
-            margin-bottom: 30px;
-        }
-        
-        @media (max-width: 768px) {
-            .container {
-                padding: 10px;
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
             }
-            
-            .hero {
-                padding: 50px 0;
+            to {
+                opacity: 1;
             }
-            
-            .hero h1 {
-                font-size: 36px;
-            }
-            
-            .hero p {
-                font-size: 16px;
-            }
-            
-            .hero button {
-                font-size: 16px;
-            }
+        }
+        .fadeIn {
+            animation: fadeIn 2s;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <section class="hero">
-            <h1>Rapi10 Mogi Guaçu - Pizzaria Premium</h1>
-            <p>Desfrute da melhor pizza da cidade, feita com amor e carinho!</p>
-            <button onclick="window.location.href='https://wa.me/+554399999999';">Falar no WhatsApp</button>
-        </section>
-        <section class="sobre">
-            <h2>Sobre Nós</h2>
-            <p>A Rapi10 Mogi Guaçu é uma pizzaria premium que oferece pizzas artesanais feitas com ingredientes frescos e de alta qualidade. Nossa equipe é apaixonada por pizza e busca constantemente inovar e melhorar nossas receitas.</p>
-        </section>
-        <section class="servicos">
-            <h2>Nossos Serviços</h2>
-            <ul>
-                <li>Pizzas artesanais</li>
-                <li>Entregas em domicílio</li>
-                <li>Reservas para eventos</li>
-            </ul>
-        </section>
-        <section class="galeria">
-            <h2>Nossa Galeria</h2>
-            <img src="https://source.unsplash.com/600x400/?pizza" alt="Pizza">
-            <img src="https://source.unsplash.com/600x400/?pizzeria" alt="Pizzeria">
-            <img src="https://source.unsplash.com/600x400/?food" alt="Comida">
-        </section>
-        <section class="depoimentos">
-            <h2>O que nossos clientes dizem</h2>
-            <blockquote>A melhor pizza que já comi! A equipe é muito atenciosa e o ambiente é aconchegante.</blockquote>
-            <blockquote>Eu e minha família adoramos a Rapi10 Mogi Guaçu! As pizzas são deliciosas e a entrega é rápida.</blockquote>
-        </section>
-        <section class="contato">
-            <h2>Contato</h2>
-            <p>Entre em contato conosco para mais informações ou para fazer uma reserva:</p>
-            <p>Telefone: (43) 99999-9999</p>
-            <p>E-mail: [rapi10mogiguacu@gmail.com](mailto:rapi10mogiguacu@gmail.com)</p>
-        </section>
+    <div class="hero fadeIn">
+        <h1>Rapi10 Mogi Guaçu - Pizzaria</h1>
+        <p>Desfrute da melhor pizza de Mogi Guaçu!</p>
     </div>
+    <div class="galeria">
+        <img src="https://via.placeholder.com/300x200" alt="Pizza 1">
+        <img src="https://via.placeholder.com/300x200" alt="Pizza 2">
+        <img src="https://via.placeholder.com/300x200" alt="Pizza 3">
+    </div>
+    <div class="diferenciais">
+        <h2>Nossos Diferenciais</h2>
+        <p>Forno a lenha, borda vulcão, tradição e muito mais!</p>
+        <p>Ingredientes frescos e de alta qualidade.</p>
+        <p>Preços competitivos e promoções especiais.</p>
+    </div>
+    <div class="mapa">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3656.531144144835!2d-46.94311188499073!3d-22.37341958502388!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c5b6c9c9c9c9c9%3A0xd8d8d8d8d8d8d8d8!2sRapi10%20Mogi%20Gua%C3%A7u!5e0!3m2!1spt-BR!2sbr!4v1666666666666!5m2!1spt-BR!2sbr" width="600" height="450" frameborder="0" style="border:0" allowfullscreen></iframe>
+    </div>
+    <button class="cta">Peça agora pelo WhatsApp!</button>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Rapi10 Mogi Guaçu",
+      "image": "https://via.placeholder.com/300x200",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Exemplo, 123",
+        "addressLocality": "Mogi Guaçu",
+        "addressRegion": "São Paulo",
+        "postalCode": "13840-000",
+        "addressCountry": "Brasil"
+      },
+      "telephone": "+55 19 99999-9999",
+      "openingHours": "Segunda a Domingo, 11h às 23h",
+      "priceRange": "$$$",
+      "servesCuisine": "Pizzaria",
+      "description": "Desfrute da melhor pizza de Mogi Guaçu!"
+    }
+    </script>
 </body>
 </html>
